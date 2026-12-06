@@ -66,37 +66,33 @@ def bubble_sort(arr):
 
 # Bonus: Find First and Last Position of Element in Sorted Array
 def searchRange(nums, target):
-    def find_first():
-        left = 0
-        right = len(nums) - 1
-        pos = -1
-        while left <= right:
-            mid = (left + right) // 2
-            if nums[mid] == target:
-                pos = mid
-                right = mid - 1
-            elif nums[mid] < target:
-                left = mid + 1
-            else:
-                right = mid - 1
-        return pos
+    first = -1
+    left = 0
+    right = len(nums) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if nums[mid] == target:
+            first = mid
+            right = mid - 1
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
 
-    def find_last():
-        left = 0
-        right = len(nums) - 1
-        pos = -1
-        while left <= right:
-            mid = (left + right) // 2
-            if nums[mid] == target:
-                pos = mid
-                left = mid + 1
-            elif nums[mid] < target:
-                left = mid + 1
-            else:
-                right = mid - 1
-        return pos
+    last = -1
+    left = 0
+    right = len(nums) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if nums[mid] == target:
+            last = mid
+            left = mid + 1
+        elif nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
 
-    return [find_first(), find_last()]
+    return [first, last]
 
 
 if __name__ == '__main__':
