@@ -1,10 +1,9 @@
-# Assignment 10 - Sorting, Min Heap, Hash Table, and Performance Comparison
 import heapq
 import random
 import time
 
 
-# 1. Sorting an Array in O(n log n) Time (Merge Sort)
+# 1.
 def merge_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -34,7 +33,7 @@ def merge(left, right):
     return result
 
 
-# 2. Kth Largest Element in a Stream (Min Heap)
+# 2.
 class KthLargest:
     def __init__(self, k, nums):
         self.k = k
@@ -49,13 +48,10 @@ class KthLargest:
             heapq.heappop(self.heap)
         return self.heap[0]
 
-# Why a Min Heap is suitable:
-# By keeping only the k largest elements in a Min Heap, the smallest of those k
-# elements sits at the root (heap[0]), which is the kth largest overall.
-# Each add() takes O(log k) time and O(k) space instead of re-sorting.
+# Min heap keeps the k largest values so heap[0] is the kth largest in O(log k) time.
 
 
-# 3. Two Sum (Hash Table / Dictionary)
+# 3.
 def two_sum(nums, target):
     seen = {}
     for i in range(len(nums)):
@@ -65,14 +61,10 @@ def two_sum(nums, target):
         seen[nums[i]] = i
     return []
 
-# How the hash table helps:
-# Instead of checking every pair with a nested loop in O(n^2) time,
-# we store each visited number and its index in a dictionary.
-# Checking if (target - nums[i]) is in the dictionary takes O(1) average time,
-# so the whole search finishes in O(n) time.
+# Dictionary stores seen values for O(1) lookup, avoiding nested loops for O(n) time.
 
 
-# 4. Bonus: Sorting Algorithm Performance Comparison
+# 4.
 def quick_sort(arr):
     if len(arr) <= 1:
         return arr
@@ -109,7 +101,7 @@ def heap_sort(arr):
         heapify(nums, n, i)
     for i in range(n - 1, 0, -1):
         nums[0], nums[i] = nums[i], nums[0]
-        heapify(nums, i, 0)
+        heapify(nums, n, 0)
     return nums
 
 
