@@ -1,0 +1,38 @@
+BST 
+
+Write a Python program to implement the following BST operations.
+
+Requirements:
+1. Create a Node class.
+2. Implement insert(root, value) to insert a new value into the BST.
+3. Implement search(root, target) to determine whether a value exists.
+4. Implement inorder(root) to print all values in ascending order.
+Insert the following values in order:
+values = [45, 25, 65, 15, 35, 55, 75, 30]
+
+
+
+Consider the following BST, created by inserting these values in order:
+values = [50, 30, 70, 20, 40, 60, 80]
+
+1.Draw the original BST.
+
+2.Delete node 20. Which deletion case is this?
+
+3,。Delete node 30. Which deletion case is this?
+
+
+FIND MIN, MAX
+
+
+Traversal
+def preorder(root):
+
+    if root is None:
+        return
+
+    print(root.value)
+
+    preorder(root.left)
+
+    preorder(root.right)
